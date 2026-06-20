@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Hoàng Anh Hub 5.2 </title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(ellipse at 30% 20%, #fff0f5 0%, #ffd9e8 50%, #ffb8d0 100%);
+            font-family: 'Quicksand', 'Segoe UI', system-ui, sans-serif;
+            padding: 1rem;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Hoa ri nn ng */
+        .flower-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .flower-bg span {
+            position: absolute;
+            display: block;
+            font-size: 2rem;
+            animation: floatFlower 12s infinite alternate ease-in-out;
+            opacity: 0.5;
+            filter: drop-shadow(0 4px 12px rgba(255, 100, 150, 0.2));
+        }
+
+        .flower-bg span:nth-child(1) { top: 5%; left: 5%; font-size: 2.8rem; animation-duration: 14s; opacity: 0.4; }
+        .flower-bg span:nth-child(2) { top: 15%; right: 8%; font-size: 2rem; animation-duration: 11s; animation-delay: 1s; opacity: 0.5; }
+        .flower-bg span:nth-child(3) { bottom: 20%; left: 3%; font-size: 3.2rem; animation-duration: 16s; animation-delay: 0.5s; opacity: 0.35; }
+        .flower-bg span:nth-child(4) { bottom: 8%; right: 5%; font-size: 2.5rem; animation-duration: 13s; animation-delay: 2s; opacity: 0.45; }
+        .flower-bg span:nth-child(5) { top: 45%; left: 2%; font-size: 1.8rem; animation-duration: 15s; animation-delay: 0.8s; opacity: 0.3; }
+        .flower-bg span:nth-child(6) { top: 35%; right: 2%; font-size: 2.2rem; animation-duration: 12s; animation-delay: 1.5s; opacity: 0.4; }
+        .flower-bg span:nth-child(7) { top: 70%; left: 10%; font-size: 1.6rem; animation-duration: 18s; animation-delay: 0.2s; opacity: 0.3; }
+        .flower-bg span:nth-child(8) { top: 10%; left: 30%; font-size: 2rem; animation-duration: 10s; animation-delay: 2.5s; opacity: 0.25; }
+        .flower-bg span:nth-child(9) { bottom: 30%; right: 15%; font-size: 1.9rem; animation-duration: 14s; animation-delay: 1.2s; opacity: 0.35; }
+        .flower-bg span:nth-child(10) { top: 55%; left: 20%; font-size: 2.3rem; animation-duration: 17s; animation-delay: 0.3s; opacity: 0.3; }
+
+        @keyframes floatFlower {
+            0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+            33% { transform: translate(20px, -30px) rotate(15deg) scale(1.1); }
+            66% { transform: translate(-15px, 25px) rotate(-10deg) scale(0.9); }
+            100% { transform: translate(10px, -15px) rotate(8deg) scale(1.05); }
+        }
+
+        /* Card chính - trong sut pha lê hng */
+        .card {
+            max-width: 780px;
+            width: 100%;
+            background: rgba(255, 240, 245, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 56px;
+            padding: 2.6rem 2.4rem 2.2rem;
+            box-shadow: 
+                0 30px 60px -12px rgba(180, 60, 110, 0.3),
+                0 0 0 1.5px rgba(255, 200, 220, 0.5),
+                inset 0 0 60px rgba(255, 200, 230, 0.25);
+            border: 1px solid rgba(255, 210, 230, 0.6);
+            position: relative;
+            z-index: 1;
+            transition: all 0.3s;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            border-radius: 58px;
+            padding: 2px;
+            background: linear-gradient(135deg, #ffb0d0, #ff8ab0, #ffb0d0);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+            opacity: 0.6;
+        }
+
+        /* Badge hoa */
+        .flower-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 200, 220, 0.6);
+            backdrop-filter: blur(8px);
+            padding: 0.3rem 1.6rem 0.3rem 1.2rem;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 0.75rem;
+            color: #8a4a6e;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            border: 1px solid rgba(255, 150, 190, 0.5);
+            box-shadow: 0 2px 16px rgba(255, 120, 170, 0.15);
+            margin-bottom: 1rem;
+        }
+
+        .flower-badge span {
+            font-size: 1.2rem;
+        }
+
+        h1 {
+            font-size: 2.6rem;
+            font-weight: 700;
+            color: #3d1f30;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.3rem 0.6rem;
+            margin-bottom: 0.15rem;
+            letter-spacing: -0.5px;
+        }
+
+        .name-highlight {
+            background: linear-gradient(135deg, #d4538a, #b83b72, #d4538a);
+            background-size: 200% 200%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 800;
+            animation: shimmerName 4s ease-in-out infinite;
+            position: relative;
+        }
+
+        @keyframes shimmerName {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .name-highlight::after {
+            content: "";
+            font-size: 1.8rem;
+            margin-left: 0.2rem;
+            background: none;
+            color: #d4538a;
+            display: inline-block;
+            animation: sparkle 2s infinite alternate;
+        }
+
+        @keyframes sparkle {
+            0% { transform: scale(1) rotate(0deg); }
+            100% { transform: scale(1.15) rotate(15deg); }
+        }
+
+        .sub-desc {
+            color: #7a4d66;
+            font-size: 1.05rem;
+            font-weight: 600;
+            border-left: 4px solid #f9a8c6;
+            padding-left: 1.2rem;
+            margin-bottom: 1.8rem;
+            background: rgba(255, 200, 220, 0.2);
+            border-radius: 0 28px 28px 0;
+            padding: 0.5rem 1.4rem;
+            backdrop-filter: blur(4px);
+            display: inline-block;
+            box-shadow: 0 2px 12px rgba(255, 150, 190, 0.08);
+        }
+
+        /* Khung script */
+        .script-box {
+            background: rgba(255, 235, 242, 0.5);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-radius: 36px;
+            padding: 1.5rem 1.4rem;
+            border: 1px solid rgba(255, 160, 195, 0.4);
+            box-shadow: inset 0 6px 24px rgba(200, 80, 130, 0.06);
+            margin-bottom: 1.8rem;
+        }
+
+        .script-label {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #8e5b77;
+            font-weight: 700;
+            font-size: 0.7rem;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            border-bottom: 1.5px dashed #f5b8cf;
+            padding-bottom: 0.6rem;
+            margin-bottom: 1rem;
+        }
+
+        .script-label span:first-child {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .code-block {
+            background: #1f1620;
+            padding: 1.4rem 1.2rem;
+            border-radius: 28px;
+            font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+            font-size: 0.92rem;
+            line-height: 1.8;
+            color: #f2dce8;
+            word-break: break-all;
+            white-space: pre-wrap;
+            border: 1px solid #b37092;
+            box-shadow: inset 0 4px 20px rgba(0, 0, 0, 0.5), 0 4px 20px rgba(180, 70, 120, 0.1);
+            position: relative;
+            background: linear-gradient(145deg, #1f1620, #2a1c26);
+        }
+
+        .code-block::before {
+            content: " lua";
+            position: absolute;
+            top: 12px;
+            right: 16px;
+            font-size: 0.6rem;
+            background: #3d2a39;
+            color: #f0bdd6;
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            border: 1px solid #b37092;
+            letter-spacing: 0.6px;
+            font-weight: 600;
+            backdrop-filter: blur(4px);
+        }
+
+        /* Hàng nút */
+        .action-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-top: 0.3rem;
+        }
+
+        .btn-copy {
+            background: linear-gradient(145deg, #f5a0c2, #e07ca6);
+            border: none;
+            padding: 1rem 2.4rem;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #1e1120;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            box-shadow: 0 10px 28px rgba(210, 80, 140, 0.3);
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border: 1.5px solid #ffb0d0;
+            flex: 1 1 auto;
+            min-width: 190px;
+            letter-spacing: 0.4px;
+            background: #f8a0c2;
+            backdrop-filter: blur(4px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-copy::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.15) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .btn-copy:hover::before {
+            opacity: 1;
+        }
+
+        .btn-copy:hover {
+            transform: scale(1.03) translateY(-2px);
+            background: #ffaecd;
+            box-shadow: 0 14px 36px #e07ca6b3;
+        }
+
+        .btn-copy:active {
+            transform: scale(0.94);
+            box-shadow: 0 4px 16px #d46b96;
+        }
+
+        .btn-copy svg {
+            width: 24px;
+            height: 24px;
+            fill: none;
+            stroke: #1e1120;
+            stroke-width: 2.2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.05));
+        }
+
+        /* Toast */
+        .toast-box {
+            background: #3d283b;
+            color: #ffeef5;
+            padding: 0.75rem 2rem;
+            border-radius: 60px;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            border-left: 6px solid #f9a8c6;
+            box-shadow: 0 8px 32px rgba(150, 40, 80, 0.25);
+            backdrop-filter: blur(10px);
+            font-weight: 600;
+            letter-spacing: 0.2px;
+        }
+
+        .toast-box span {
+            font-weight: 700;
+            color: #ffbedb;
+        }
+
+        /* Footer */
+        .footer-love {
+            margin-top: 1.8rem;
+            color: #8f6b7e;
+            font-size: 0.85rem;
+            text-align: center;
+            border-top: 1.5px solid #f5b8cf;
+            padding-top: 1.2rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.8rem 1.6rem;
+            flex-wrap: wrap;
+            font-weight: 600;
+        }
+
+        .footer-love kbd {
+            background: #f5d6e3;
+            padding: 0.25rem 1rem;
+            border-radius: 30px;
+            color: #552e46;
+            font-family: 'Quicksand', sans-serif;
+            border: 1px solid #ffb0cd;
+            font-weight: 700;
+            font-size: 0.8rem;
+        }
+
+        .footer-love .heart {
+            color: #d4538a;
+            font-size: 1.2rem;
+            animation: heartbeat 1.8s infinite alternate;
+            display: inline-block;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.25); }
+        }
+
+        /* Responsive */
+        @media (max-width: 540px) {
+            .card { padding: 1.8rem 1.2rem; border-radius: 40px; }
+            h1 { font-size: 2rem; }
+            .code-block { font-size: 0.78rem; padding: 1rem 0.9rem; }
+            .btn-copy { padding: 0.8rem 1.4rem; font-size: 1rem; min-width: 150px; }
+            .sub-desc { font-size: 0.9rem; padding: 0.4rem 1rem; }
+            .flower-bg span { font-size: 1.5rem !important; }
+            .code-block::before { font-size: 0.5rem; top: 8px; right: 10px; padding: 0.1rem 0.7rem; }
+        }
+
+        @media (max-width: 400px) {
+            h1 { font-size: 1.6rem; }
+            .card { padding: 1.4rem 0.9rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hoa ri nn ng -->
+    <div class="flower-bg">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <!-- Card chính -->
+    <div class="card">
+        <div class="flower-badge">
+            <span></span> Hoàng Anh Hub · bn 5.2
+        </div>
+
+        <h1>
+            <span></span>
+            <span class="name-highlight">Hoàng Anh Hub</span>
+            <span style="font-size: 1.6rem; color:#7a4d66;">5.2</span>
+        </h1>
+        <div class="sub-desc">
+             sao chép script ch vi mt nút 
+        </div>
+
+        <!-- Script hin th -->
+        <div class="script-box">
+            <div class="script-label">
+                <span> <span style="text-transform: none; font-weight: 400;">script · lua</span></span>
+                <span> hoanganh</span>
+            </div>
+            <div id="scriptDisplay" class="code-block">
+loadstring(game:HttpGet("https://raw.githubusercontent.com/hoanganhxinhgai-cracklua/Cong-Dong-Viet-Nam/refs/heads/main/7620354914066146%20(1).lua"))()
+            </div>
+        </div>
+
+        <!-- Nút copy + toast -->
+        <div class="action-row">
+            <button class="btn-copy" id="copyButton">
+                <svg viewBox="0 0 24 24" width="24" height="24">
+                    <rect x="9" y="9" width="13" height="13" rx="2" stroke="currentColor" stroke-width="2" />
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" stroke="currentColor" stroke-width="2" />
+                </svg>
+                <span> Sao chép</span>
+            </button>
+            <div id="toastContainer" style="flex: 1; min-width: 120px; display: flex; justify-content: flex-end;">
+                <!-- Toast xut hin  ây -->
+            </div>
+        </div>
+
+        <!-- Footer xinh xn -->
+        <div class="footer-love">
+            <span> <kbd>Hoàng Anh Hub 5.2</kbd></span>
+            <span class="heart"></span>
+            <span>dành cho bn tht xinh</span>
+            <span></span>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // Script chính xác - Hoàng Anh Hub
+            const scriptText = `loadstring(game:HttpGet("https://raw.githubusercontent.com/hoanganhxinhgai-cracklua/Cong-Dong-Viet-Nam/refs/heads/main/7620354914066146%20(1).lua"))()`;
+
+            const copyBtn = document.getElementById('copyButton');
+            const toastContainer = document.getElementById('toastContainer');
+            let toastTimer = null;
+
+            function showToast(message, isError = false) {
+                if (toastTimer) {
+                    clearTimeout(toastTimer);
+                    toastTimer = null;
+                }
+                toastContainer.innerHTML = '';
+
+                const toastDiv = document.createElement('div');
+                toastDiv.className = 'toast-box';
+                toastDiv.style.animation = 'fadeIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1)';
+
+                if (isError) {
+                    toastDiv.innerHTML = ` <span>${message}</span>`;
+                    toastDiv.style.borderLeftColor = '#ff8a9e';
+                } else {
+                    toastDiv.innerHTML = ` <span>${message}</span>`;
+                    toastDiv.style.borderLeftColor = '#f9a8c6';
+                }
+
+                toastContainer.appendChild(toastDiv);
+
+                toastTimer = setTimeout(() => {
+                    if (toastContainer.firstChild) {
+                        toastContainer.innerHTML = '';
+                    }
+                    toastTimer = null;
+                }, 3400);
+            }
+
+            async function copyScript() {
+                try {
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        await navigator.clipboard.writeText(scriptText);
+                        showToast('ã sao chép Hoàng Anh Hub vào bàn phím! ');
+                    } else {
+                        const tempInput = document.createElement('textarea');
+                        tempInput.value = scriptText;
+                        tempInput.style.position = 'fixed';
+                        tempInput.style.left = '-9999px';
+                        tempInput.style.top = '-9999px';
+                        document.body.appendChild(tempInput);
+                        tempInput.focus();
+                        tempInput.select();
+
+                        const success = document.execCommand('copy');
+                        document.body.removeChild(tempInput);
+
+                        if (success) {
+                            showToast('ã sao chép Hoàng Anh Hub (d phòng)');
+                        } else {
+                            showToast('Không copy c, th li nhé!', true);
+                        }
+                    }
+                } catch (err) {
+                    try {
+                        const tempArea = document.createElement('textarea');
+                        tempArea.value = scriptText;
+                        tempArea.style.position = 'fixed';
+                        tempArea.style.opacity = '0';
+                        tempArea.style.pointerEvents = 'none';
+                        document.body.appendChild(tempArea);
+                        tempArea.select();
+                        const ok = document.execCommand('copy');
+                        document.body.removeChild(tempArea);
+                        if (ok) {
+                            showToast('ã copy Hoàng Anh Hub thành công');
+                        } else {
+                            showToast(' Không copy c, hãy copy th công', true);
+                        }
+                    } catch (e2) {
+                        showToast(' Có li nh, bn có th copy th công t khung nhé', true);
+                    }
+                }
+            }
+
+            copyBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                copyScript();
+            });
+
+            // Thêm animation keyframes cho toast
+            const styleSheet = document.createElement("style");
+            styleSheet.textContent = `
+                @keyframes fadeIn {
+                    0% { opacity: 0; transform: translateY(14px) scale(0.92); }
+                    100% { opacity: 1; transform: translateY(0) scale(1); }
+                }
+                .toast-box {
+                    animation: fadeIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+                }
